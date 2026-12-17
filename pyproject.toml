@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nimbus-support-agent"
+version = "0.1.0"
+description = "LangGraph support agent with RAG over a small corpus, SQL tools, persistent memory, human-in-the-loop refunds, and a reproducible eval harness."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "langgraph>=0.6,<2",
+    "langchain-core>=0.3,<2",
+    "langchain-openai>=0.3,<2",
+    "langchain-google-genai>=2,<4",
+    "langsmith>=0.1",
+    "rank-bm25>=0.2.2",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "streamlit>=1.40",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

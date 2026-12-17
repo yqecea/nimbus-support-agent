@@ -1,0 +1,25 @@
+# Environment
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local databases and evaluation scratch
+data/*.sqlite
+data/*.sqlite-journal
+evals/reports/.partial-*.jsonl
+evals/reports/_smoke.json
+evals/reports/run.log
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

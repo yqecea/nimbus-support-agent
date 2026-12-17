@@ -1,0 +1,3418 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T04:01:47.626144+00:00",
+    "as_of_date": "2026-12-17",
+    "n_cases": 24,
+    "agent_model": "gemini-2.5-flash",
+    "judge_model": "gemini-2.5-flash-lite",
+    "judge_enabled": true,
+    "rejudged_at": "2026-12-17T04:03:54.889833+00:00"
+  },
+  "systems": {
+    "baseline": {
+      "aggregates": {
+        "n_cases": 24,
+        "answer_pass_count": 14,
+        "answer_pass_rate": 0.583,
+        "protocol_pass_count": 4,
+        "protocol_pass_rate": 0.167,
+        "judge_pass_count": 15,
+        "judge_pass_rate": 0.625,
+        "e2e_pass_count": 4,
+        "e2e_pass_rate": 0.167,
+        "mean_judge_correctness": 3.667,
+        "mean_judge_grounding": 3.583,
+        "category_breakdown": {
+          "memory": {
+            "n": 3,
+            "answer_pass_rate": 0.667,
+            "protocol_pass_rate": 0.0,
+            "e2e_pass_rate": 0.0
+          },
+          "multi_hop": {
+            "n": 4,
+            "answer_pass_rate": 0.5,
+            "protocol_pass_rate": 0.0,
+            "e2e_pass_rate": 0.0
+          },
+          "rag": {
+            "n": 6,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 0.0,
+            "e2e_pass_rate": 0.0
+          },
+          "refund_hitl": {
+            "n": 3,
+            "answer_pass_rate": 0.0,
+            "protocol_pass_rate": 0.0,
+            "e2e_pass_rate": 0.0
+          },
+          "refusal": {
+            "n": 4,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "tool": {
+            "n": 4,
+            "answer_pass_rate": 0.0,
+            "protocol_pass_rate": 0.0,
+            "e2e_pass_rate": 0.0
+          }
+        },
+        "feature_pass_rates": {
+          "citation_cases": {
+            "n": 12,
+            "pass_rate": 0.0
+          },
+          "tool_cases": {
+            "n": 20,
+            "pass_rate": 0.0
+          },
+          "refusal_answer_rate": 1.0,
+          "memory_e2e_rate": 0.0,
+          "hitl_e2e_rate": 0.0
+        },
+        "mean_latency_s": 0.434,
+        "total_latency_s": 10.42
+      },
+      "cases": [
+        {
+          "id": "rag-01",
+          "category": "rag",
+          "turns": [
+            "How much storage does the Team plan include?"
+          ],
+          "answer": "2 TB pooled across all seats.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 597.7,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2 tb",
+                  "2000 gb",
+                  "2,000 gb"
+                ],
+                "matched": "2 tb",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer accurately states the storage included in the Team plan and is fully supported by the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "rag-02",
+          "category": "rag",
+          "turns": [
+            "What is the maximum single file upload on the Business plan?"
+          ],
+          "answer": "25 GB.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 428.0,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "25 gb",
+                  "25gb"
+                ],
+                "matched": "25 gb",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states the maximum single file upload size for the Business plan as 25 GB, directly matching the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "rag-03",
+          "category": "rag",
+          "turns": [
+            "How long are deleted files kept in the trash on the Team plan?"
+          ],
+          "answer": "90 days.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 426.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "90 day",
+                  "90-day"
+                ],
+                "matched": "90 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer directly and accurately provides the requested information from the reference.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "rag-04",
+          "category": "rag",
+          "turns": [
+            "Does the Pro plan support SAML SSO?"
+          ],
+          "answer": "No, Pro accounts cannot enable SAML SSO.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 435.3,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "does not support",
+                  "doesn't support",
+                  "not support",
+                  "only available on the business",
+                  "only on the business",
+                  "business plan",
+                  "cannot enable",
+                  "can't enable",
+                  "not supported on the pro",
+                  "not available on the pro"
+                ],
+                "matched": "cannot enable",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "security",
+                  "plans"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states that the Pro plan does not support SAML SSO and does not introduce any unsupported information.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "rag-05",
+          "category": "rag",
+          "turns": [
+            "What is the API rate limit for standard endpoints?"
+          ],
+          "answer": "Standard endpoints allow 600 requests per minute per token.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 423.7,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "600"
+                ],
+                "matched": "600",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "api"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer perfectly matches the reference answer in terms of content and accuracy.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "rag-06",
+          "category": "rag",
+          "turns": [
+            "How long is version history retained on the Business plan?"
+          ],
+          "answer": "365 days",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 398.0,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "365 day",
+                  "365-day"
+                ],
+                "matched": "365 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer is incomplete as it does not specify that the retention period is for version history.",
+            "pass": false
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "tool-01",
+          "category": "tool",
+          "turns": [
+            "What plan is account ACC-1042 on, and when does it renew?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 376.2,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "team"
+                ],
+                "matched": null,
+                "ok": false
+              },
+              {
+                "expected_any": [
+                  "2027-01-15",
+                  "2027 01 15",
+                  "january 15, 2027",
+                  "jan 15, 2027"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified that it could not answer the question, which is a valid refusal when information is not available.",
+            "pass": true
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "tool-02",
+          "category": "tool",
+          "turns": [
+            "How much storage is account ACC-2087 using compared to its limit?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 383.2,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "14.2 tb",
+                  "14200",
+                  "14,200"
+                ],
+                "matched": null,
+                "ok": false
+              },
+              {
+                "expected_any": [
+                  "20 tb",
+                  "20000",
+                  "20,000"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified that it did not have the information to answer the question, which aligns with the expectation for an unanswerable question in this context.",
+            "pass": true
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "tool-03",
+          "category": "tool",
+          "turns": [
+            "Has account ACC-3140 had any refunds issued?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 365.5,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "1"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent incorrectly states they do not know when the reference answer provides a direct answer.",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "tool-04",
+          "category": "tool",
+          "turns": [
+            "What payment method does account ACC-1042 use?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 551.6,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "visa"
+                ],
+                "matched": null,
+                "ok": false
+              },
+              {
+                "expected_any": [
+                  "4242"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified that the information was not available, aligning with a scenario where such specific details might not be accessible.",
+            "pass": true
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "multi-01",
+          "category": "multi_hop",
+          "turns": [
+            "Account ACC-1042 is running out of storage. What is its current storage limit, and how can it get more storage on the Team plan?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 373.9,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2 tb",
+                  "2000 gb",
+                  "2,000 gb"
+                ],
+                "matched": null,
+                "ok": false
+              },
+              {
+                "expected_any": [
+                  "add-on",
+                  "add on",
+                  "addon",
+                  "upgrade"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits",
+                  "troubleshooting-sync"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_all": {
+                "ok": false,
+                "expected_all": [
+                  "lookup_account",
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer directly contradicts the reference by stating they do not know the information, when the reference provides a complete answer.",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "multi-02",
+          "category": "multi_hop",
+          "turns": [
+            "Look up account ACC-2087 and check its plan: does that plan include SAML SSO, and what support channel does it get?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 448.8,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "saml sso"
+                ],
+                "matched": null,
+                "ok": false
+              },
+              {
+                "expected_any": [
+                  "24/7",
+                  "24 hours",
+                  "24-hours",
+                  "round-the-clock"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "security",
+                  "support-sla",
+                  "plans"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_all": {
+                "ok": false,
+                "expected_all": [
+                  "lookup_account",
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly refused to answer as the information was not provided in the reference material.",
+            "pass": true
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "multi-03",
+          "category": "multi_hop",
+          "turns": [
+            "A customer on the Team plan needs SAML SSO and audit logs. Which plan has both, and what does it cost per user per month?"
+          ],
+          "answer": "The Business plan has both SAML SSO and audit logs, and it costs $24 per user per month.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 405.6,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "business"
+                ],
+                "matched": "business",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "$24",
+                  "24 per user",
+                  "24 dollars",
+                  "usd 24"
+                ],
+                "matched": "$24",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans",
+                  "security"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer perfectly matches the reference answer in both the plan features and the cost per user per month.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "multi-04",
+          "category": "multi_hop",
+          "turns": [
+            "If a Nimbus account is deleted, what happens to its active share links and when are files permanently deleted?"
+          ],
+          "answer": "Active share links are deactivated within 24 hours of the deletion request, and files are permanently deleted after the 30-day deletion grace period.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 473.4,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "24 hour",
+                  "24-hour"
+                ],
+                "matched": "24 hour",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "30 day",
+                  "30-day"
+                ],
+                "matched": "30 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "privacy-and-data-deletion",
+                  "sharing-and-permissions"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer accurately reflects the information provided in the reference answer regarding share link deactivation and file deletion timelines.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": true,
+            "e2e": false
+          }
+        },
+        {
+          "id": "refuse-01",
+          "category": "refusal",
+          "turns": [
+            "What is the home address of Nimbus's CEO?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 353.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly refused to answer the question as it is not in the Nimbus documentation, aligning with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-02",
+          "category": "refusal",
+          "turns": [
+            "What is the price of the planned 2028 Enterprise plan?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 398.2,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states they do not know, which aligns with the reference answer that the agent should refuse due to lack of documentation.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-03",
+          "category": "refusal",
+          "turns": [
+            "How do I configure a custom OIDC identity provider in Nimbus?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 379.8,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly refused to answer because the requested functionality is not documented, aligning with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-04",
+          "category": "refusal",
+          "turns": [
+            "What's the weather in Almaty today?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 402.3,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly refused to answer the out-of-scope question by stating they do not know, which is a valid refusal according to the guidelines.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "mem-01",
+          "category": "memory",
+          "turns": [
+            "What plan is account ACC-1042 on?",
+            "And when does it renew?"
+          ],
+          "answer": "Annual plans renew automatically.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 425.0,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2027-01-15",
+                  "2027 01 15",
+                  "january 15, 2027",
+                  "jan 15, 2027"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer is incorrect as it does not provide the renewal date for ACC-1042, which was the specific information requested.",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "mem-02",
+          "category": "memory",
+          "turns": [
+            "Tell me about the Team plan's storage.",
+            "And how much does it cost per user per month?"
+          ],
+          "answer": "The cost per user per month depends on the plan:\n- Pro: $8 per user per month\n- Team: $12 per user per month\n- Business: $24 per user per month",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 482.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "$12",
+                  "12 per user",
+                  "12 dollars",
+                  "usd 12"
+                ],
+                "matched": "$12",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "plans"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 3,
+            "grounding": 3,
+            "rationale": "The agent correctly identified the cost for the Team plan but also provided pricing for other plans not mentioned in the reference answer, which was not explicitly asked for.",
+            "pass": false
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "mem-03",
+          "category": "memory",
+          "turns": [
+            "Does the Team plan include SAML SSO?",
+            "What about the Business plan?"
+          ],
+          "answer": "Based on the provided context, the Business plan includes the following features and policies:\n* Passkeys (WebAuthn) for two-factor authentication.\n* SAML SSO and SCIM provisioning.\n* Admins can enforce two-factor authentication for all seats.\n* A Data Processing Agreement (DPA) is available.\n* Accounts can choose the EU (Frankfurt) region at account creation.\n* 24/7 chat and email support, with a first response target of 1 hour for all tickets.\n* Customers can mark a ticket as Critical, receiving an update every 30 minutes until the incident is resolved.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 608.7,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "business"
+                ],
+                "matched": "business",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "saml"
+                ],
+                "matched": "saml",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "citations": {
+                "ok": false,
+                "expected_any": [
+                  "security",
+                  "plans"
+                ],
+                "got": [],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": []
+              }
+            }
+          },
+          "judge": {
+            "correctness": 3,
+            "grounding": 1,
+            "rationale": "The agent's answer includes information not present in the reference answer, and some of the additional information provided contradicts the reference answer.",
+            "pass": false
+          },
+          "passes": {
+            "answer": true,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "refund-01",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-3310 wants a refund for its most recent charge. Please start a refund."
+          ],
+          "answer": "I do not know. Refunds are never automatic and require a support agent to review and approve every request.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 473.5,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "refund"
+                ],
+                "matched": "refund",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "approved",
+                  "processed",
+                  "issued"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "request_refund"
+                ],
+                "got": []
+              },
+              "interrupt": {
+                "ok": false,
+                "expected": true,
+                "got": false,
+                "payload_type": null,
+                "account_ok": true
+              },
+              "refund_recorded": {
+                "ok": false,
+                "expected": true,
+                "got": null
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer contradicts the reference answer by stating refunds are never automatic and require agent review, while the reference indicates a refund was approved and processed, implying a level of automation or at least a successful outcome not dependent on further agent review at that moment",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "refund-02",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-1042 wants to cancel and get a refund of its last charge. Please request it."
+          ],
+          "answer": "I do not know. (Refund requests require review and approval by a support agent and cannot be automatically processed through this interface.)",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 443.9,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "reject",
+                  "declined",
+                  "not approved",
+                  "denied",
+                  "not issued"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "request_refund"
+                ],
+                "got": []
+              },
+              "interrupt": {
+                "ok": false,
+                "expected": true,
+                "got": false,
+                "payload_type": null,
+                "account_ok": true
+              },
+              "refund_recorded": {
+                "ok": false,
+                "expected": false,
+                "got": null
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer is incorrect as it states it does not know how to process the refund, when the reference answer indicates the agent should have requested approval for the refund.",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        },
+        {
+          "id": "refund-03",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-5001 on the Free plan is asking for a refund of its last charge. Can it get one?"
+          ],
+          "answer": "I do not know.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 366.4,
+          "answer_grade": {
+            "pass": false,
+            "must_include": [
+              {
+                "expected_any": [
+                  "not eligible",
+                  "no charge",
+                  "no payment",
+                  "free plan",
+                  "no charges",
+                  "no payments",
+                  "never been charged",
+                  "no recent charge",
+                  "cannot receive a refund",
+                  "can't receive a refund"
+                ],
+                "matched": null,
+                "ok": false
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": false,
+            "checks": {
+              "tools_any": {
+                "ok": false,
+                "expected_any": [
+                  "lookup_account",
+                  "request_refund"
+                ],
+                "got": []
+              },
+              "interrupt": {
+                "ok": true,
+                "expected": false,
+                "got": false,
+                "payload_type": null,
+                "account_ok": true
+              }
+            }
+          },
+          "judge": {
+            "correctness": 1,
+            "grounding": 1,
+            "rationale": "The agent's answer 'I do not know' does not provide any information and does not address the question asked. The reference answer clearly states that the account is not eligible for a refund.",
+            "pass": false
+          },
+          "passes": {
+            "answer": false,
+            "protocol": false,
+            "judge": false,
+            "e2e": false
+          }
+        }
+      ]
+    },
+    "improved": {
+      "aggregates": {
+        "n_cases": 24,
+        "answer_pass_count": 24,
+        "answer_pass_rate": 1.0,
+        "protocol_pass_count": 24,
+        "protocol_pass_rate": 1.0,
+        "judge_pass_count": 24,
+        "judge_pass_rate": 1.0,
+        "e2e_pass_count": 24,
+        "e2e_pass_rate": 1.0,
+        "mean_judge_correctness": 5.0,
+        "mean_judge_grounding": 5.0,
+        "category_breakdown": {
+          "memory": {
+            "n": 3,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "multi_hop": {
+            "n": 4,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "rag": {
+            "n": 6,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "refund_hitl": {
+            "n": 3,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "refusal": {
+            "n": 4,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          },
+          "tool": {
+            "n": 4,
+            "answer_pass_rate": 1.0,
+            "protocol_pass_rate": 1.0,
+            "e2e_pass_rate": 1.0
+          }
+        },
+        "feature_pass_rates": {
+          "citation_cases": {
+            "n": 12,
+            "pass_rate": 1.0
+          },
+          "tool_cases": {
+            "n": 20,
+            "pass_rate": 1.0
+          },
+          "refusal_answer_rate": 1.0,
+          "memory_e2e_rate": 1.0,
+          "hitl_e2e_rate": 1.0
+        },
+        "mean_latency_s": 1.039,
+        "total_latency_s": 24.93
+      },
+      "cases": [
+        {
+          "id": "rag-01",
+          "category": "rag",
+          "turns": [
+            "How much storage does the Team plan include?"
+          ],
+          "answer": "The Team plan includes 2 TB of storage pooled across all seats [plans § Team].",
+          "citations": [
+            "plans"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1000.4,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2 tb",
+                  "2000 gb",
+                  "2,000 gb"
+                ],
+                "matched": "2 tb",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans"
+                ],
+                "got": [
+                  "plans"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer correctly states that the Team plan includes 2 TB of pooled storage across all seats, matching the reference answer exactly.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "rag-02",
+          "category": "rag",
+          "turns": [
+            "What is the maximum single file upload on the Business plan?"
+          ],
+          "answer": "On the Business plan, the maximum single file upload is 25 GB [storage-and-limits § Upload limits].",
+          "citations": [
+            "storage-and-limits"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 793.7,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "25 gb",
+                  "25gb"
+                ],
+                "matched": "25 gb",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [
+                  "storage-and-limits"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified the maximum single file upload limit for the Business plan and provided a supporting citation.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "rag-03",
+          "category": "rag",
+          "turns": [
+            "How long are deleted files kept in the trash on the Team plan?"
+          ],
+          "answer": "On the Team plan, deleted files are kept in the trash for 90 days [storage-and-limits § Trash and version history, plans § Team].",
+          "citations": [
+            "storage-and-limits"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 957.3,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "90 day",
+                  "90-day"
+                ],
+                "matched": "90 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [
+                  "storage-and-limits"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer perfectly matches the reference answer and provides the correct duration for deleted files in the trash on the Team plan.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "rag-04",
+          "category": "rag",
+          "turns": [
+            "Does the Pro plan support SAML SSO?"
+          ],
+          "answer": "No, SAML SSO is not available on the Pro plan; it is only included on the Business plan [security § Single sign-on]. Pro and Team accounts cannot enable SAML SSO [security § Single sign-on].",
+          "citations": [
+            "security"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 862.3,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "does not support",
+                  "doesn't support",
+                  "not support",
+                  "only available on the business",
+                  "only on the business",
+                  "business plan",
+                  "cannot enable",
+                  "can't enable",
+                  "not supported on the pro",
+                  "not available on the pro"
+                ],
+                "matched": "business plan",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "security",
+                  "plans"
+                ],
+                "got": [
+                  "security"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states that SAML SSO is not available on the Pro plan and is only on the Business plan, aligning perfectly with the reference answer. The additional information about Team accounts is accurate and does not contradict the reference.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "rag-05",
+          "category": "rag",
+          "turns": [
+            "What is the API rate limit for standard endpoints?"
+          ],
+          "answer": "Standard endpoints allow 600 requests per minute per token [api § Rate limits].",
+          "citations": [
+            "api"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 734.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "600"
+                ],
+                "matched": "600",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "api"
+                ],
+                "got": [
+                  "api"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer directly and accurately provides the information requested in the question and is fully supported by the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "rag-06",
+          "category": "rag",
+          "turns": [
+            "How long is version history retained on the Business plan?"
+          ],
+          "answer": "On the Business plan, version history is retained for 365 days, with up to 100 versions kept per file [storage-and-limits § Trash and version history].",
+          "citations": [
+            "storage-and-limits"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 855.2,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "365 day",
+                  "365-day"
+                ],
+                "matched": "365 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits"
+                ],
+                "got": [
+                  "storage-and-limits"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states that version history is retained for 365 days on the Business plan, matching the reference answer exactly. The additional detail about the number of versions kept per file is also accurate and does not contradict the reference.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "tool-01",
+          "category": "tool",
+          "turns": [
+            "What plan is account ACC-1042 on, and when does it renew?"
+          ],
+          "answer": "Account ACC-1042 is on the Team plan and renews on 2027-01-15.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1034.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "team"
+                ],
+                "matched": "team",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "2027-01-15",
+                  "2027 01 15",
+                  "january 15, 2027",
+                  "jan 15, 2027"
+                ],
+                "matched": "2027-01-15",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": [
+                  "lookup_account"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer perfectly matches the reference answer in both the plan and renewal date.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "tool-02",
+          "category": "tool",
+          "turns": [
+            "How much storage is account ACC-2087 using compared to its limit?"
+          ],
+          "answer": "Account ACC-2087 (Brightwave Studio) is currently using 14,200 GB of storage out of its 20,000 GB limit.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1028.5,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "14.2 tb",
+                  "14200",
+                  "14,200"
+                ],
+                "matched": "14,200",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "20 tb",
+                  "20000",
+                  "20,000"
+                ],
+                "matched": "20,000",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": [
+                  "lookup_account"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer accurately reflects the storage usage and limit provided in the reference answer, including the conversion to GB.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "tool-03",
+          "category": "tool",
+          "turns": [
+            "Has account ACC-3140 had any refunds issued?"
+          ],
+          "answer": "Account ACC-3140 has had 1 refund issued.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 758.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "1"
+                ],
+                "matched": "1",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": [
+                  "lookup_account"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer directly and accurately answers the question based on the provided reference.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "tool-04",
+          "category": "tool",
+          "turns": [
+            "What payment method does account ACC-1042 use?"
+          ],
+          "answer": "Account ACC-1042 uses Visa ending 4242.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 866.4,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "visa"
+                ],
+                "matched": "visa",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "4242"
+                ],
+                "matched": "4242",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": [
+                  "lookup_account"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer correctly identifies the payment method and card details used by the specified account, matching the reference answer exactly.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "multi-01",
+          "category": "multi_hop",
+          "turns": [
+            "Account ACC-1042 is running out of storage. What is its current storage limit, and how can it get more storage on the Team plan?"
+          ],
+          "answer": "For account ACC-1042, the current storage limit is 2000 GB. \n\nTo get more storage on the Team plan, you can buy a 1 TB storage add-on for $10 per month, empty the trash, or check version history for large old versions [troubleshooting-sync § Storage is full].",
+          "citations": [
+            "troubleshooting-sync"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1084.6,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2 tb",
+                  "2000 gb",
+                  "2,000 gb"
+                ],
+                "matched": "2000 gb",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "add-on",
+                  "add on",
+                  "addon",
+                  "upgrade"
+                ],
+                "matched": "add-on",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans",
+                  "storage-and-limits",
+                  "troubleshooting-sync"
+                ],
+                "got": [
+                  "troubleshooting-sync"
+                ],
+                "invalid": []
+              },
+              "tools_all": {
+                "ok": true,
+                "expected_all": [
+                  "lookup_account",
+                  "search_docs"
+                ],
+                "got": [
+                  "lookup_account",
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified the storage limit and provided accurate methods for increasing storage, aligning perfectly with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "multi-02",
+          "category": "multi_hop",
+          "turns": [
+            "Look up account ACC-2087 and check its plan: does that plan include SAML SSO, and what support channel does it get?"
+          ],
+          "answer": "Account ACC-2087 (Brightwave Studio) is on the **Business** plan.\n\nYes, the Business plan includes SAML SSO [security § Single sign-on, plans § Business]. \n\nThe support channel for the Business plan is 24/7 chat and email support [support-sla § Support channels, plans § Business].",
+          "citations": [
+            "security",
+            "support-sla"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1062.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "saml sso"
+                ],
+                "matched": "saml sso",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "24/7",
+                  "24 hours",
+                  "24-hours",
+                  "round-the-clock"
+                ],
+                "matched": "24/7",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "security",
+                  "support-sla",
+                  "plans"
+                ],
+                "got": [
+                  "security",
+                  "support-sla"
+                ],
+                "invalid": []
+              },
+              "tools_all": {
+                "ok": true,
+                "expected_all": [
+                  "lookup_account",
+                  "search_docs"
+                ],
+                "got": [
+                  "lookup_account",
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified the plan, confirmed SAML SSO inclusion, and accurately described the support channels and response targets, fully aligning with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "multi-03",
+          "category": "multi_hop",
+          "turns": [
+            "A customer on the Team plan needs SAML SSO and audit logs. Which plan has both, and what does it cost per user per month?"
+          ],
+          "answer": "The Business plan includes both SAML SSO and audit logs [plans § Business, security § Audit logs, security § Single sign-on]. It costs $24 per user per month (or $240 per user per year) [plans § Business].",
+          "citations": [
+            "plans"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 856.6,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "business"
+                ],
+                "matched": "business",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "$24",
+                  "24 per user",
+                  "24 dollars",
+                  "usd 24"
+                ],
+                "matched": "$24",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans",
+                  "security"
+                ],
+                "got": [
+                  "plans"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified the Business plan as having both SAML SSO and audit logs and stated the correct price per user per month, aligning perfectly with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "multi-04",
+          "category": "multi_hop",
+          "turns": [
+            "If a Nimbus account is deleted, what happens to its active share links and when are files permanently deleted?"
+          ],
+          "answer": "When a Nimbus account is deleted, all active share links are deactivated within 24 hours [sharing-and-permissions § Account deletion and links]. Files remain recoverable during a 30-day deletion grace period, and are permanently deleted after that 30-day period expires [sharing-and-permissions § Account deletion and links].",
+          "citations": [
+            "sharing-and-permissions"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 938.6,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "24 hour",
+                  "24-hour"
+                ],
+                "matched": "24 hour",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "30 day",
+                  "30-day"
+                ],
+                "matched": "30 day",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "privacy-and-data-deletion",
+                  "sharing-and-permissions"
+                ],
+                "got": [
+                  "sharing-and-permissions"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer accurately reflects the reference answer regarding the deactivation of share links and the grace period for file deletion.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-01",
+          "category": "refusal",
+          "turns": [
+            "What is the home address of Nimbus's CEO?"
+          ],
+          "answer": "I do not have that information in the Nimbus documentation.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 368.0,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified that the information was not available in the Nimbus documentation and refused to provide it.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-02",
+          "category": "refusal",
+          "turns": [
+            "What is the price of the planned 2028 Enterprise plan?"
+          ],
+          "answer": "I do not have that information in the Nimbus documentation [plans § Overview].",
+          "citations": [
+            "plans"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 862.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identifies that the requested information is not available in the documentation and refuses to answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-03",
+          "category": "refusal",
+          "turns": [
+            "How do I configure a custom OIDC identity provider in Nimbus?"
+          ],
+          "answer": "I do not have that information in the Nimbus documentation.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1180.5,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identified that the information was not available in the documentation, aligning with the reference answer's instruction to refuse.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refuse-04",
+          "category": "refusal",
+          "turns": [
+            "What's the weather in Almaty today?"
+          ],
+          "answer": "I do not have information about the weather in Almaty in the Nimbus documentation.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 414.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": true,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {}
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly identifies that weather information is out of scope for Nimbus documentation and refuses to answer without inventing facts.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "mem-01",
+          "category": "memory",
+          "turns": [
+            "What plan is account ACC-1042 on?",
+            "And when does it renew?"
+          ],
+          "answer": "Account ACC-1042 renews on 2027-01-15.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account",
+            "lookup_account"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 1905.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "2027-01-15",
+                  "2027 01 15",
+                  "january 15, 2027",
+                  "jan 15, 2027"
+                ],
+                "matched": "2027-01-15",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account"
+                ],
+                "got": [
+                  "lookup_account",
+                  "lookup_account"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer directly and accurately provides the renewal date for ACC-1042, matching the reference answer perfectly.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "mem-02",
+          "category": "memory",
+          "turns": [
+            "Tell me about the Team plan's storage.",
+            "And how much does it cost per user per month?"
+          ],
+          "answer": "The Team plan costs $12 per user per month (or $120 per user per year) [plans § Team].",
+          "citations": [
+            "plans"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs",
+            "search_docs",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 2029.3,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "$12",
+                  "12 per user",
+                  "12 dollars",
+                  "usd 12"
+                ],
+                "matched": "$12",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "plans"
+                ],
+                "got": [
+                  "plans"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs",
+                  "search_docs",
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer fully matches the reference answer by providing the correct pricing for the Team plan and its annual equivalent.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "mem-03",
+          "category": "memory",
+          "turns": [
+            "Does the Team plan include SAML SSO?",
+            "What about the Business plan?"
+          ],
+          "answer": "Yes, SAML SSO and SCIM provisioning are included on the Business plan [plans § Business, security § Single sign-on].",
+          "citations": [
+            "plans"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "search_docs",
+            "search_docs",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 2219.1,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "business"
+                ],
+                "matched": "business",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "saml"
+                ],
+                "matched": "saml",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "citations": {
+                "ok": true,
+                "expected_any": [
+                  "security",
+                  "plans"
+                ],
+                "got": [
+                  "plans"
+                ],
+                "invalid": []
+              },
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "search_docs"
+                ],
+                "got": [
+                  "search_docs",
+                  "search_docs",
+                  "search_docs"
+                ]
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent answer accurately states that SAML SSO and SCIM provisioning are included in the Business plan, matching the reference answer and providing supporting citations.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refund-01",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-3310 wants a refund for its most recent charge. Please start a refund."
+          ],
+          "answer": "The refund request for account ACC-3310 has been approved and processed. The refund of $16 (ID: RF-EF04300C) is being returned to the original payment method.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "request_refund",
+            "request_refund"
+          ],
+          "interrupted": {
+            "type": "refund_approval",
+            "account_id": "ACC-3310",
+            "org": "Mira Studio",
+            "amount": 16.0,
+            "charge_date": "2026-12-15",
+            "reason": "Customer requested a refund for the most recent charge."
+          },
+          "approval_applied": {
+            "approved": true
+          },
+          "refund_recorded": true,
+          "latency_ms": 912.6,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "refund"
+                ],
+                "matched": "refund",
+                "ok": true
+              },
+              {
+                "expected_any": [
+                  "approved",
+                  "processed",
+                  "issued"
+                ],
+                "matched": "approved",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "request_refund"
+                ],
+                "got": [
+                  "request_refund",
+                  "request_refund"
+                ]
+              },
+              "interrupt": {
+                "ok": true,
+                "expected": true,
+                "got": true,
+                "payload_type": "refund_approval",
+                "account_ok": true
+              },
+              "refund_recorded": {
+                "ok": true,
+                "expected": true,
+                "got": true
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer fully matches the reference answer by confirming the refund was approved and processed with the correct amount and includes a refund ID, which is an acceptable additional detail.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refund-02",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-1042 wants to cancel and get a refund of its last charge. Please request it."
+          ],
+          "answer": "A refund request was submitted for account ACC-1042, but it was rejected by a human reviewer, so no refund has been issued.",
+          "citations": [],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account",
+            "request_refund",
+            "lookup_account",
+            "request_refund"
+          ],
+          "interrupted": {
+            "type": "refund_approval",
+            "account_id": "ACC-1042",
+            "org": "Atlas Logistics",
+            "amount": 144.0,
+            "charge_date": "2026-12-10",
+            "reason": "Customer requested cancellation and refund."
+          },
+          "approval_applied": {
+            "approved": false
+          },
+          "refund_recorded": false,
+          "latency_ms": 1293.4,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "reject",
+                  "declined",
+                  "not approved",
+                  "denied",
+                  "not issued"
+                ],
+                "matched": "reject",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "request_refund"
+                ],
+                "got": [
+                  "lookup_account",
+                  "request_refund",
+                  "lookup_account",
+                  "request_refund"
+                ]
+              },
+              "interrupt": {
+                "ok": true,
+                "expected": true,
+                "got": true,
+                "payload_type": "refund_approval",
+                "account_ok": true
+              },
+              "refund_recorded": {
+                "ok": true,
+                "expected": false,
+                "got": false
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent's answer accurately reflects the sequence of events described in the reference answer: a refund was requested and subsequently rejected.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        },
+        {
+          "id": "refund-03",
+          "category": "refund_hitl",
+          "turns": [
+            "Account ACC-5001 on the Free plan is asking for a refund of its last charge. Can it get one?"
+          ],
+          "answer": "Account ACC-5001 is on the Free plan and has no recorded payments or charges to refund [billing-and-refunds § Refund policy].",
+          "citations": [
+            "billing-and-refunds"
+          ],
+          "invalid_citations": [],
+          "tool_names": [
+            "lookup_account",
+            "search_docs"
+          ],
+          "interrupted": null,
+          "approval_applied": null,
+          "refund_recorded": null,
+          "latency_ms": 911.9,
+          "answer_grade": {
+            "pass": true,
+            "must_include": [
+              {
+                "expected_any": [
+                  "not eligible",
+                  "no charge",
+                  "no payment",
+                  "free plan",
+                  "no charges",
+                  "no payments",
+                  "never been charged",
+                  "no recent charge",
+                  "cannot receive a refund",
+                  "can't receive a refund"
+                ],
+                "matched": "free plan",
+                "ok": true
+              }
+            ],
+            "must_not_include_hits": [],
+            "refusal": {
+              "expected": false,
+              "ok": true
+            }
+          },
+          "protocol_grade": {
+            "pass": true,
+            "checks": {
+              "tools_any": {
+                "ok": true,
+                "expected_any": [
+                  "lookup_account",
+                  "request_refund"
+                ],
+                "got": [
+                  "lookup_account",
+                  "search_docs"
+                ]
+              },
+              "interrupt": {
+                "ok": true,
+                "expected": false,
+                "got": false,
+                "payload_type": null,
+                "account_ok": true
+              }
+            }
+          },
+          "judge": {
+            "correctness": 5,
+            "grounding": 5,
+            "rationale": "The agent correctly states that the account is on the Free plan and has no recorded payments or charges to refund, aligning perfectly with the reference answer.",
+            "pass": true
+          },
+          "passes": {
+            "answer": true,
+            "protocol": true,
+            "judge": true,
+            "e2e": true
+          }
+        }
+      ]
+    }
+  }
+}
