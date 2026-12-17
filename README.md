@@ -17,7 +17,7 @@ A small, reproducible LangGraph support agent over a fictional cloud-storage pro
 > this README come from the committed [`evals/reports/results.json`](evals/reports/results.json)
 > run on 2026-12-17.
 
-**Live demo:** <DEMO_URL_PLACEHOLDER>
+**Live demo:** <https://similarly-nelson-achievements-alike.trycloudflare.com>
 
 ## Problem
 
@@ -263,7 +263,9 @@ tests/                  # offline pytest suite (fake model, temp SQLite)
   rationales are kept per case in `results.json` so disagreements can be audited.
 - **Free-tier limits.** The public demo uses a free model API key and a temporary
   Cloudflare quick tunnel from the author's machine, so it may be rate-limited or
-  unavailable after the tunnel/project stops. Run it locally for a dependable check.
+  unavailable after the tunnel/project stops, and the tunnel URL changes on restart.
+  The hosted demo pins `AS_OF_DATE=2026-12-17` so the refund flow stays demonstrable.
+  Run it locally for a dependable check.
 - **Single provider configuration.** The eval numbers were produced with Gemini 2.5
   Flash; other models will produce different scores.
 
