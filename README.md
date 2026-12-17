@@ -19,6 +19,10 @@ A small, reproducible LangGraph support agent over a fictional cloud-storage pro
 
 **Live demo:** <https://similarly-nelson-achievements-alike.trycloudflare.com>
 
+## Status
+
+`v0.1.0` — reference implementation and eval fixture, not a production service. CI is green on the current tree and the 24-case eval run is committed in [`evals/reports/results.json`](evals/reports/results.json) (2026-12-17). The public demo uses a free model key and a temporary Cloudflare quick tunnel, so it may be rate-limited or unavailable; run it locally for a dependable check.
+
 ## Problem
 
 Support answers need more than a single LLM call:
@@ -268,6 +272,13 @@ tests/                  # offline pytest suite (fake model, temp SQLite)
   Run it locally for a dependable check.
 - **Single provider configuration.** The eval numbers were produced with Gemini 2.5
   Flash; other models will produce different scores.
+
+## Links
+
+- Live demo: <https://similarly-nelson-achievements-alike.trycloudflare.com>
+- Committed eval report: [`evals/reports/results.json`](evals/reports/results.json)
+- Sample traces: [`traces/`](traces/)
+- Repository: <https://github.com/yqecea/nimbus-support-agent>
 
 ## License
 
